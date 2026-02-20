@@ -1,0 +1,394 @@
+:root {
+  --bg: #ede9df;
+  --panel: #fffdf8;
+  --ink: #1f2937;
+  --muted: #5f6b7b;
+  --line: #d9cfc2;
+  --accent: #b45309;
+  --accent-soft: #f8dbc3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #f9dec4 0%, transparent 25%),
+    radial-gradient(circle at 80% 80%, #dfe8f8 0%, transparent 25%),
+    var(--bg);
+}
+
+.app {
+  width: min(1300px, 95vw);
+  margin: 1.4rem auto;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.8rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.controls input {
+  width: 170px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.controls button {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.side-column {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.filter-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.filter-btn.active {
+  background: #1f2937;
+  color: white;
+  border-color: #1f2937;
+}
+
+.timeline-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.7rem;
+  overflow: auto;
+  max-height: 70vh;
+}
+
+.axis {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 3rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.tick {
+  position: absolute;
+  top: 1.35rem;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.85rem;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 7px;
+  background: var(--line);
+}
+
+.event-chip {
+  position: absolute;
+  top: 0.18rem;
+  transform: translateX(-50%);
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  padding: 0.05rem 0.35rem;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.event-chip.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: white;
+}
+
+.timeline {
+  position: relative;
+}
+
+.decade-bands {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.decade-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.row {
+  position: relative;
+  height: 34px;
+  border-bottom: 1px dashed #ece3d9;
+}
+
+.name {
+  position: sticky;
+  left: 0;
+  width: 200px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 0.25rem;
+  background: linear-gradient(to right, var(--panel) 0%, var(--panel) 88%, transparent 100%);
+  z-index: 2;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.bar {
+  position: absolute;
+  top: 7px;
+  height: 19px;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-align: left;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+}
+
+.bar.with-connection {
+  padding-right: 1.35rem;
+}
+
+.bar.connected-to-selected {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+}
+
+.friend-icon {
+  position: absolute;
+  right: 0.38rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.bar:hover,
+.bar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.marker-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(31, 41, 55, 0.22);
+}
+
+.marker-label {
+  position: absolute;
+  top: 3px;
+  transform: translateX(4px);
+  font-size: 0.65rem;
+  color: #334155;
+  background: rgba(255, 253, 248, 0.85);
+  padding: 0 0.2rem;
+  border-radius: 4px;
+}
+
+.fact-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem;
+  min-height: 0;
+}
+
+.fact-panel h2,
+.fact-panel p {
+  margin: 0;
+}
+
+#detailYears,
+#detailMeta {
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+#detailText {
+  margin-top: 0.5rem;
+}
+
+.person-main {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.person-image-link {
+  display: block;
+}
+
+.person-image {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+}
+
+.detail-expanded {
+  margin-top: 0.45rem;
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.detail-expanded p {
+  margin: 0;
+}
+
+.detail-links {
+  margin-top: 0.45rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.detail-links a {
+  color: #0f766e;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.detail-links a:hover {
+  text-decoration: underline;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.detail-relationships {
+  margin-top: 0.45rem;
+  color: #334155;
+  font-size: 0.88rem;
+  white-space: pre-line;
+}
+
+.detail-subheading {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+
+.detail-event-title,
+.detail-event-text {
+  margin-top: 0.35rem;
+  color: #334155;
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  .controls input {
+    flex: 1;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-panel {
+    min-height: auto;
+  }
+
+  .name {
+    width: 140px;
+    font-size: 0.77rem;
+  }
+
+  .person-main {
+    grid-template-columns: 1fr;
+  }
+}

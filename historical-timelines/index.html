@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historical Parallel Timelines</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Historical Parallel Timelines</h1>
+          <p>1500 to today, with categories, overlaps, and key historical event markers.</p>
+        </div>
+        <div class="controls" aria-label="Timeline controls">
+          <input id="searchInput" type="search" placeholder="Search name..." />
+          <button id="zoomOut" type="button">-</button>
+          <span id="zoomLabel">100%</span>
+          <button id="zoomIn" type="button">+</button>
+        </div>
+      </header>
+
+      <section class="filters" id="filters" aria-label="Category filters"></section>
+
+      <section class="main-layout">
+        <section class="timeline-panel" id="timelinePanel">
+          <div id="axis" class="axis" aria-hidden="true"></div>
+          <div id="timeline" class="timeline" role="list" aria-label="Historical figures timeline"></div>
+        </section>
+
+        <section class="side-column">
+          <aside class="fact-panel" id="detail" aria-live="polite">
+            <h3 class="detail-subheading">Selected Person</h3>
+            <h2 id="detailName">Select a figure</h2>
+            <p id="detailYears"></p>
+            <p id="detailMeta"></p>
+            <div class="person-main">
+              <p id="detailText">Click or tap a lifespan bar to inspect details and overlaps.</p>
+              <a id="detailImageLink" href="#" target="_blank" rel="noopener noreferrer" class="person-image-link is-hidden">
+                <img id="detailImage" alt="" class="person-image" />
+              </a>
+            </div>
+            <div id="detailExpanded" class="detail-expanded">
+              <p id="detailExpandedText"></p>
+              <div class="detail-links">
+                <a id="detailWikiLink" href="#" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+                <a id="detailPersonLink" href="#">Go to person on timeline</a>
+              </div>
+            </div>
+            <div id="detailRelationships" class="detail-relationships"></div>
+          </aside>
+
+          <aside class="fact-panel">
+            <h3 class="detail-subheading">Selected Historical Fact</h3>
+            <p id="detailEventTitle" class="detail-event-title">Click a fact on top of the timeline.</p>
+            <p id="detailEventText" class="detail-event-text"></p>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="extra-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

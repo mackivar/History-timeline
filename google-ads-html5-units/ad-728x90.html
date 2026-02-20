@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="ad.size" content="width=728,height=90" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Ad 728x90</title>
+  <style>
+    :root {
+      --bg-1: #0f3d3e;
+      --bg-2: #145f61;
+      --accent: #f4b400;
+      --text: #ffffff;
+      --muted: #d9f0f0;
+      --button-text: #102223;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 728px;
+      height: 90px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .ad {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      background: linear-gradient(130deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(8px, 3.2%, 18px);
+      isolation: isolate;
+    }
+
+    .ad::before,
+    .ad::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      filter: blur(0.4px);
+      z-index: -1;
+      transform: translateZ(0);
+    }
+
+    .ad::before {
+      width: 58px;
+      height: 58px;
+      right: -22%;
+      top: -25%;
+      animation: driftA 8s ease-in-out infinite;
+    }
+
+    .ad::after {
+      width: 81px;
+      height: 81px;
+      left: -30%;
+      bottom: -35%;
+      animation: driftB 10s ease-in-out infinite;
+    }
+
+    .brand {
+      font-size: clamp(10px, 3.2vw, 15px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+
+    .copy {
+      display: grid;
+      gap: clamp(4px, 1.5vh, 10px);
+      margin: 4px 0;
+    }
+
+    .headline {
+      margin: 0;
+      font-size: clamp(12px, 6vw, 34px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      max-width: 18ch;
+      opacity: 0;
+      animation: fadeUp 0.65s ease-out 0.15s forwards;
+    }
+
+    .body {
+      margin: 0;
+      font-size: clamp(10px, 3.2vw, 17px);
+      line-height: 1.25;
+      color: var(--muted);
+      max-width: 28ch;
+      opacity: 0;
+      animation: fadeUp 0.65s ease-out 0.28s forwards;
+    }
+
+    .cta {
+      align-self: flex-start;
+      border: 0;
+      border-radius: 999px;
+      padding: clamp(5px, 1.6vh, 10px) clamp(10px, 4vw, 18px);
+      background: var(--accent);
+      color: var(--button-text);
+      font-size: clamp(10px, 3.2vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      animation: fadeUp 0.65s ease-out 0.42s forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes driftA {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-10px, 8px); }
+    }
+
+    @keyframes driftB {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(14px, -12px); }
+    }
+
+    @media (max-width: 340px), (max-height: 120px) {
+      .copy { gap: 3px; }
+      .body { display: none; }
+      .cta { padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="ad" id="adRoot" href="javascript:void(0)" aria-label="Open advertiser page">
+    <div class="brand">YOUR BRAND</div>
+
+    <div class="copy">
+      <h1 class="headline">Universums roligaste veckopeng med aktier!</h1>
+      <p class="body">Build faster with our all-in-one platform.</p>
+    </div>
+
+    <div class="cta">Start Free Trial</div>
+  </a>
+
+  <script>
+    (function () {
+      var fallbackClickTag = "https://example.com";
+      var ad = document.getElementById("adRoot");
+
+      function getClickUrl() {
+        if (typeof window.clickTag === "string" && window.clickTag.length > 0) {
+          return window.clickTag;
+        }
+        return fallbackClickTag;
+      }
+
+      function onClick(event) {
+        event.preventDefault();
+        window.open(getClickUrl(), "_blank");
+      }
+
+      ad.addEventListener("click", onClick);
+    })();
+  </script>
+</body>
+</html>
